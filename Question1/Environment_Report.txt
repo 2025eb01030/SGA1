@@ -1,0 +1,81 @@
+========================================================================
+             MODULES 1-4: LINUX ENVIRONMENT VERIFICATION
+========================================================================
+LOCATION: ~/SGA1/Question1
+
+1. User name and groups associated with your account
+Command Executed: whoami && groups
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question1$ whoami && groups
+manish
+manish adm cdrom sudo dip plugdev users
+manish@MFD-LPT:~/SGA1/Question1$
+
+
+Observation:
+I executed the command "whoami && groups" to verify my active Linux identity and groups. 
+The output displayed my account username and listed the system groups I belong to.
+
+------------------------------------------------------------------------
+
+2. Current shell being used
+Command Executed: echo $SHELL
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question1$ echo $SHELL
+/bin/bash
+manish@MFD-LPT:~/SGA1/Question1$
+
+Observation:
+I used the "echo $SHELL" command to find out the the current shell being used. 
+The output confirmed that the I was operating in a standard Bash environment and displayed the path.
+
+------------------------------------------------------------------------
+
+3. Current working directory
+Command Executed: pwd
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question1$ pwd
+/home/manish/SGA1/Question1
+manish@MFD-LPT:~/SGA1/Question1$
+
+Observation:
+I used the "pwd" command to verify my exact location within the system's hierarchical file structure. 
+The output displayed the absolute path to my active Question1 directory inside the SGA1 question folder in my home directory.
+
+------------------------------------------------------------------------
+
+4. List of files and directories in the workspace
+Command Executed: ls -lha
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question1$ ls -lha
+total 12K
+drwxr-xr-x 2 manish manish 4.0K Jun 24 06:10 .
+drwxr-xr-x 8 manish manish 4.0K Jun 24 05:59 ..
+manish@MFD-LPT:~/SGA1/Question1$
+
+Observation:
+I used the "ls -lha" to list all the files and directories in my working directory. 
+The -l option is for long-listing, the -h is for output in human readable form and -a is to also display hidden files.
+The output displayed all the files and directories in my workspace, including the hidden files.
+
+------------------------------------------------------------------------
+
+5. Network connectivity verification result
+Command Executed: ping -c 4 google.co.in
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question1$ ping -c 4 www.google.co.in
+PING www.google.co.in (142.250.206.99) 56(84) bytes of data.
+64 bytes from lcboma-az-in-f3.1e100.net (142.250.206.99): icmp_seq=1 ttl=117 time=6.22 ms
+64 bytes from lcboma-az-in-f3.1e100.net (142.250.206.99): icmp_seq=2 ttl=117 time=5.89 ms
+64 bytes from lcboma-az-in-f3.1e100.net (142.250.206.99): icmp_seq=3 ttl=117 time=5.83 ms
+64 bytes from lcboma-az-in-f3.1e100.net (142.250.206.99): icmp_seq=4 ttl=117 time=6.64 ms
+
+--- www.google.co.in ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 5.826/6.145/6.641/0.322 ms
+manish@MFD-LPT:~/SGA1/Question1$
+
+Observation:
+I used the "ping -c 4 google.co.in" command to send ICMP Echo Requests to the Google server. 
+The successful round-trip transmission of all 4 packets with 0% loss verified an active, stable internet connection.
+========================================================================
