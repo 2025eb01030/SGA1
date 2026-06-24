@@ -1,0 +1,163 @@
+========================================================================
+             MODULES 1-4: SECURE PROJECT WORKSPACE SETUP
+========================================================================
+LOCATION: ~/SGA1/Question2
+
+
+1. Create the project directory structure
+Command Executed: mkdir -p ./Project/Code ./Project/Docs ./Project/Backup
+					touch ./Project/Code/code.txt ./Project/Docs/plan.txt ./Project/Docs/techDetails.txt ./Project/Backup/code.bak
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question2$ mkdir -p ./Project/Code ./Project/Docs ./Project/Backup
+manish@MFD-LPT:~/SGA1/Question2$ touch ./Project/Code/code.txt ./Project/Docs/plan.txt ./Project/Docs/techDetails.txt ./Project/Backup/code.bak
+manish@MFD-LPT:~/SGA1/Question2$ ls -R
+.:
+Project
+
+./Project:
+Backup  Code  Docs
+
+./Project/Backup:
+code.bak
+
+./Project/Code:
+code.txt
+
+./Project/Docs:
+plan.txt  techDetails.txt
+manish@MFD-LPT:~/SGA1/Question2$
+
+Observation:
+I used the "mkdir" command to create a 'Project' directory with three subdirectories - 'Code', 'Docs' and 'Backup'. Then using the "touch" command I created one file ('code.txt') inside the 'Code' directory, two files ('plan.txt', 'techDetails.txt') inside the 'Docs' directory and one file ('code.bak') inside the 'Backup' directory. Then I used the 'ls' command with the '-R' option to list all the directories and files inside the Question2 directory to show that the project directory structure was created successfully.
+
+------------------------------------------------------------------------
+
+2. File permissions
+
+Before modification
+Command Executed: ls -lR
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question2$ ls -lR
+.:
+total 4
+drwxr-xr-x 5 manish manish 4096 Jun 24 08:50 Project
+
+./Project:
+total 12
+drwxr-xr-x 2 manish manish 4096 Jun 24 08:50 Backup
+drwxr-xr-x 2 manish manish 4096 Jun 24 08:50 Code
+drwxr-xr-x 2 manish manish 4096 Jun 24 08:50 Docs
+
+./Project/Backup:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 08:50 code.bak
+
+./Project/Code:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 08:50 code.txt
+
+./Project/Docs:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 08:50 plan.txt
+-rw-r--r-- 1 manish manish 0 Jun 24 08:50 techDetails.txt
+manish@MFD-LPT:~/SGA1/Question2$
+
+Observation:
+I used the "ls" command along with the "-l" option to long list the output and "-R" option to list all subdirectories and files in subdirectories. From the listing we can see that the Project directory and its subdirectories have the following permissions: rwx for owner, rx for group and others. The files inside the Code, Docs and Backup subdirectories have the following permissions: rw for owner, r for group and others.
+
+After modification
+Command Executed: chmod 744 ./Project/Docs
+					chmod 740 ./Project/Code
+					chmod 700 ./Project/Backup
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question2$ chmod 744 ./Project/Docs
+manish@MFD-LPT:~/SGA1/Question2$ chmod 740 ./Project/Code
+manish@MFD-LPT:~/SGA1/Question2$ chmod 700 ./Project/Backup
+manish@MFD-LPT:~/SGA1/Question2$ ls -lR
+.:
+total 4
+drwxr-xr-x 5 manish manish 4096 Jun 24 10:29 Project
+
+./Project:
+total 12
+drwx------ 2 manish manish 4096 Jun 24 10:29 Backup
+drwxr----- 2 manish manish 4096 Jun 24 10:29 Code
+drwxr--r-- 2 manish manish 4096 Jun 24 10:29 Docs
+
+./Project/Backup:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 code.bak
+
+./Project/Code:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 code.txt
+
+./Project/Docs:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 plan.txt
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 techDetails.txt
+manish@MFD-LPT:~/SGA1/Question2$
+
+Observation:
+I used the "chmod" command and applied the following permissions:
+Docs: owner - rwx, group and others - r
+Code: owner - rwx, group - r, and others - no permissions
+Backup: owner - rwx, group and others - no permissions
+
+------------------------------------------------------------------------
+
+3. Ownership details.
+Commands Executed: ls -lR
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question2$ ls -lR
+.:
+total 4
+drwxr-xr-x 5 manish manish 4096 Jun 24 10:29 Project
+
+./Project:
+total 12
+drwx------ 2 manish manish 4096 Jun 24 10:29 Backup
+drwxr----- 2 manish manish 4096 Jun 24 10:29 Code
+drwxr--r-- 2 manish manish 4096 Jun 24 10:29 Docs
+
+./Project/Backup:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 code.bak
+
+./Project/Code:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 code.txt
+
+./Project/Docs:
+total 0
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 plan.txt
+-rw-r--r-- 1 manish manish 0 Jun 24 10:29 techDetails.txt
+manish@MFD-LPT:~/SGA1/Question2$
+
+Observation:
+I executed the "ls -lR" command to list the directories, subdirectories and files inside the home directory. From the listing it is clear that the owner name is : "manish" and the group name is also "manish" 
+
+------------------------------------------------------------------------
+
+4. umask value
+Command Executed: umask
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question2$ umask
+0022
+manish@MFD-LPT:~/SGA1/Question2$
+
+Observation:
+I executed the umask command to determine the default permission filter for 
+new files. The output shows the bitmask used by the system to calculate 
+initial file and folder permissions upon creation.
+
+The default base permissions for files and directories are 666 and 777 respectively. The umask value is subtracted from the base value to get the permissions value. Since the umask is 0022, the effective permissions are 644 and 755 for files and directories, which is equivalent to -rw-r--r-- and drwxr-xr-x respectively, as can be seen in the before output above. 
+
+------------------------------------------------------------------------
+
+5. Explanation of how permissions protect project data
+Docs subdirectory: By applying a 744 (drwxr--r--) permission matrix to this directory, we ensure that only the owner has read (r), write (w) and execute (x) permissions over this directory. The group members and others can only read the contents of this directory, thereby avoiding accidental modification of technical project documents.
+Code subdirectory: By applying a 740 (drwxr-----) permission matrix to this directory, we ensure that only the owner has rwx permissions over it. The group members can only read the files and others have no to access to this directory, thereby ensuring the integrity and safety of the code files in this directory.
+Backup subdirectory: By applying a 700 (drwx------) permission matrix to this directory we ensure that only the owner has access to this directory, thereby ensuring that the safety of the backup.
+ 
+========================================================================
