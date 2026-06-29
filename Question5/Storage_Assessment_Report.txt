@@ -1,0 +1,150 @@
+========================================================================
+             MODULES 1-5: STORAGE HEALTH AND TOPOLOGY ASSESSMENT
+========================================================================
+LOCATION: ~/SGA1/Question5
+
+1. Available block storage devices
+Command Executed: lsblk
+Terminal Data Snapshot:
+manish@MFD-LPT:~/SGA1/Question5$ lsblk
+NAME MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda    8:0    0 356.9M  1 disk
+sdb    8:16   0 159.5M  1 disk
+sdc    8:32   0     2G  0 disk [SWAP]
+sdd    8:48   0     1T  0 disk /snap
+                               /mnt/wslg/distro
+                               /
+manish@MFD-LPT:~/SGA1/Question5$
+
+
+Observation:
+I used the lsblk command to display the available storage devices. The output of the command displays the 
+block storage tree, revealing the primary virtual hard drive assignments (sdX), partition maps, major/minor device 
+boundaries, and their respective physical sizes.
+
+------------------------------------------------------------------------
+
+2. Mounted file systems & space statistics: 
+Command Executed: df -h
+Terminal Data Snapshot:
+manish@MFD-LPT:~/SGA1/Question5$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+none            2.9G     0  2.9G   0% /usr/lib/modules/6.18.33.1-microsoft-standard-WSL2
+none            2.9G  4.0K  2.9G   1% /mnt/wsl
+drivers         199G   97G  103G  49% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.6G  955G   1% /
+none            2.9G   36K  2.9G   1% /mnt/wslg
+none            2.9G     0  2.9G   0% /usr/lib/wsl/lib
+rootfs          2.9G  2.8M  2.9G   1% /init
+none            2.9G  792K  2.9G   1% /run
+none            2.9G     0  2.9G   0% /run/lock
+none            2.9G     0  2.9G   0% /run/shm
+none            2.9G   80K  2.9G   1% /mnt/wslg/versions.txt
+none            2.9G   80K  2.9G   1% /mnt/wslg/doc
+C:\             199G   97G  103G  49% /mnt/c
+D:\             100G   31G   70G  31% /mnt/d
+E:\             100G   46G   55G  46% /mnt/e
+F:\              27G  6.1G   21G  24% /mnt/f
+G:\              50G  1.7G   49G   4% /mnt/g
+tmpfs           2.9G     0  2.9G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+snapfuse         50M   50M     0 100% /snap/snapd/26865
+snapfuse        4.5M  4.5M     0 100% /snap/tree/54
+snapfuse         74M   74M     0 100% /snap/core22/2411
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           580M   12K  580M   1% /run/user/1000
+manish@MFD-LPT:~/SGA1/Question5$
+
+
+Observation:
+I used the df command with the -h option to display active filesystem mounts, tracking used space, total capacity, and 
+remaining available storage formatted in human-readable notation (-h for GB/MB).
+The output displays the storage utilization record of the primary root filesystem partition. 
+The command output confirms that the partitions are healthy and there is enough free for operational deployments.
+
+------------------------------------------------------------------------
+
+3. Disk usage statistics: 
+Command Executed: du -h --max-depth=1 ~/SGA1
+Terminal Data Snapshot:
+manish@MFD-LPT:~/SGA1/Question5$ du -h --max-depth=1 ~/SGA1
+4.0K    /home/manish/SGA1/Question5
+560K    /home/manish/SGA1/Question4
+252K    /home/manish/SGA1/Question1
+268K    /home/manish/SGA1/Question2
+1.5M    /home/manish/SGA1/.git
+296K    /home/manish/SGA1/Question3
+2.9M    /home/manish/SGA1
+manish@MFD-LPT:~/SGA1/Question5$
+
+
+Observation: I used the du command to view the space usage by the folders. The --max-depth=1 option limited the results to 1 level and the -h option displayed the size in human readable form.
+The command output displays the disk usage details of the individual subdirectories inside the SGA1 repository workspace. 
+
+------------------------------------------------------------------------
+
+4. Inode utilization:
+Command Executed: df -i
+Terminal Data Snapshot:
+manish@MFD-LPT:~/SGA1/Question5$ df -i
+Filesystem       Inodes   IUsed    IFree IUse% Mounted on
+none             742351       5   742346    1% /usr/lib/modules/6.18.33.1-microsoft-standard-WSL2
+none             742351       2   742349    1% /mnt/wsl
+drivers             999 -999001  1000000     - /usr/lib/wsl/drivers
+/dev/sdd       67108864   45370 67063494    1% /
+none             742351      23   742328    1% /mnt/wslg
+none             742351       5   742346    1% /usr/lib/wsl/lib
+rootfs           740912      12   740900    1% /init
+none             742351     560   741791    1% /run
+none             742351       2   742349    1% /run/lock
+none             742351       1   742350    1% /run/shm
+none             742351      56   742295    1% /mnt/wslg/versions.txt
+none             742351      56   742295    1% /mnt/wslg/doc
+C:\                 999 -999001  1000000     - /mnt/c
+D:\                 999 -999001  1000000     - /mnt/d
+E:\                 999 -999001  1000000     - /mnt/e
+F:\                 999 -999001  1000000     - /mnt/f
+G:\                 999 -999001  1000000     - /mnt/g
+tmpfs           1048576       9  1048567    1% /tmp
+none               1024       1     1023    1% /run/credentials/systemd-journald.service
+none               1024       1     1023    1% /run/credentials/systemd-resolved.service
+snapfuse            610     610        0  100% /snap/snapd/26865
+snapfuse            627     627        0  100% /snap/tree/54
+snapfuse          14270   14270        0  100% /snap/core22/2411
+none               1024       1     1023    1% /run/credentials/getty@tty1.service
+tmpfs            148470      44   148426    1% /run/user/1000
+manish@MFD-LPT:~/SGA1/Question5$
+
+
+Technical Observation:
+I used the df command with the -i option to view the inode utilization. The command output displays that the inode 
+consumption is minimal (well under 5% across major mounts). 
+
+------------------------------------------------------------------------
+
+5. Storage health observations:
+A comprehensive evaluation of the block storage structure, inode tables, and volume utilization reveals the following 
+health parameters:
+- Storage Capacity Status: The root partition has ample raw volume capacity. 
+  There is no immediate risk of storage exhaustion during upcoming application deployments.
+- Metadata Health: Inode counts are exceptionally low, which means the OS can handle the creation of thousands of 
+incoming transaction logs without experiencing structural table locks.
+- Mount Segregation: The subsystem cleanly mounts virtual Windows intersections under the /mnt/ layer, separating 
+internal core Linux filesystems from host storage sectors.
+- General Assessment: The storage subsystem is stable, responsive, and clear of any allocation blocks or metadata 
+constraints. It meets all systemic prerequisites required to deploy the new application server safely.
+
+------------------------------------------------------------------------
+
+6. Recommendations for improving storage utilization:
+- Setup Automated Log Rotation: Implement the standard 'logrotate' service to compress, 
+  truncate, and cycle old application logs, preventing unmanaged log growth from 
+  exhausting disk sectors over time.
+- Establish Active Inode Monitoring: Configure synthetic monitoring alerts on both 
+  raw block boundaries (-h) and inode ceilings (-i). This guards against high-frequency 
+  micro-logging tasks that can exhaust metadata pools before triggering disk space alarms.
+- Isolate Application Storage: Deploy a dedicated virtual storage mount or loop device for 
+  incoming production application binaries and dynamic database directories. This insulates 
+  the root operating system environment from storage pressure if the database experiences a sudden surge.
+========================================================================
