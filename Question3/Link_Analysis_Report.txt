@@ -1,0 +1,213 @@
+========================================================================
+             MODULES 1-4: FILE SYSTEM AND LINK ANALYSIS
+========================================================================
+LOCATION: ~/SGA1/Question3
+
+0. Create a file and then create a hard link and a symbolic link to the file.
+Command Executed: echo "File to test hard links and symbolic links in Linux" > original.txt
+		  ln original.txt hard_link
+		  ln -s original.txt soft_link
+		  cat hard_link
+		  cat soft_link
+
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question3$ echo "File to test hard links and symbolic links in Linux" > original.txt
+manish@MFD-LPT:~/SGA1/Question3$ ln original.txt hard_link
+manish@MFD-LPT:~/SGA1/Question3$ ln -s original.txt soft_link
+manish@MFD-LPT:~/SGA1/Question3$ ls -l
+total 8
+-rw-r--r-- 2 manish manish 52 Jun 29 05:47 hard_link
+-rw-r--r-- 2 manish manish 52 Jun 29 05:47 original.txt
+lrwxrwxrwx 1 manish manish 12 Jun 29 05:47 soft_link -> original.txt
+manish@MFD-LPT:~/SGA1/Question3$
+
+
+manish@MFD-LPT:~/SGA1/Question3$cat hard_link
+File to test hard links and symbolic links in Linux
+manish@MFD-LPT:~/SGA1/Question3$cat soft_link
+File to test hard links and symbolic links in Linux
+manish@MFD-LPT:~/SGA1/Question3$
+
+
+Observation: I used the echo command to create a new file (original.txt) with one line of text. 
+Then I used the ln command to create a hardlink to the original.txt file. 
+Then I used the ln command again, but this time with the -s option to create a symbolic link to the original.txt file. 
+I used the ls -l command to check the file and links created. I then used the cat command to display the contents of 
+the hard_link and soft_link files.
+
+1. Inode numbers of all the files
+Command Executed: ls -li
+		  stat original.txt hard_link.dat soft_link.lnk
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question3$ ls -li
+total 8
+41978 -rw-r--r-- 2 manish manish 52 Jun 29 05:47 hard_link
+41978 -rw-r--r-- 2 manish manish 52 Jun 29 05:47 original.txt
+42183 lrwxrwxrwx 1 manish manish 12 Jun 29 05:47 soft_link -> original.txt
+manish@MFD-LPT:~/SGA1/Question3$ stat original.txt hard_link soft_link
+  File: original.txt
+  size: 52              Blocks: 8          IO Block: 4096   regular file
+Device: 8,48    Inode: 41978       Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1000/  manish)   Gid: ( 1000/  manish)
+Access: 2026-06-29 05:47:17.963701626 +0000
+Modify: 2026-06-29 05:47:26.463700428 +0000
+Change: 2026-06-29 05:47:33.703699376 +0000
+ Birth: 2026-06-29 05:43:41.735731026 +0000
+  File: hard_link
+  size: 52              Blocks: 8          IO Block: 4096   regular file
+Device: 8,48    Inode: 41978       Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1000/  manish)   Gid: ( 1000/  manish)
+Access: 2026-06-29 05:47:17.963701626 +0000
+Modify: 2026-06-29 05:47:26.463700428 +0000
+Change: 2026-06-29 05:47:33.703699376 +0000
+ Birth: 2026-06-29 05:43:41.735731026 +0000
+  File: 'soft_link' -> 'original.txt'
+  size: 12              Blocks: 0          IO Block: 4096   symbolic link
+Device: 8,48    Inode: 42183       Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/  manish)   Gid: ( 1000/  manish)
+Access: 2026-06-29 05:47:52.887696397 +0000
+Modify: 2026-06-29 05:47:43.231697898 +0000
+Change: 2026-06-29 05:47:43.231697898 +0000
+ Birth: 2026-06-29 05:47:43.231697898 +0000
+manish@MFD-LPT:~/SGA1/Question3$
+
+Observation: I used the ls command with the -li option to long list the files along with their inode numbers. 
+I also used the stat command to list further details of all the three files. 
+
+Analysis:
+The original file and the hard link shared the exact same Inode number (41978) because they are distinct pointers 
+pointing to the same physical data block on the drive. The symbolic link possesses a completely unique Inode (42183) 
+because it is a separate file whose only content is a text string pointing to the original's filename.
+
+------------------------------------------------------------------------
+2. Comparison between hard link and symbolic link
+
+Hard Links (Direct Pointers): A hard link is a direct copy of a file's pointer, giving it the exact same Inode number 
+as the original file.  Behavior: It acts as an exact twin to the original file. If you modify a hard link, the 
+original changes too.  
+
+If you delete the original: The hard link still works and your data is perfectly safe. The data block on your hard 
+drive is only wiped when the total link count hits zero.
+
+Limitations: You cannot create a hard link for a directory, and you cannot create a hard link across different file 
+systems/partitions. 
+
+
+
+Symbolic Links (Shortcuts / Soft Links)A symbolic link is a completely unique file that has its own Inode number. 
+Instead of pointing to data blocks, its only content is a text string containing the path to the original file.  
+
+Behavior: It acts exactly like a desktop shortcut in Windows or an alias on Mac. If you delete the original: 
+The symbolic link breaks (creating a "dangling link"). If you try to open it, the system will return a "No such file 
+or directory" error because its target path no longer exists.
+
+Advantages: Unlike hard links, symbolic links can link to directories and can cross over onto entirely different hard 
+drives or network file systems.
+
+Tabular comparison between hard link and symbolic link
+---------------------------------------------------------------------------------------------------------------
+Feature				 |Hard Link (hard_link)		|Symbolic / Soft Link (soft_link)
+---------------------------------+------------------------------+----------------------------------------------
+Associated Target		 | original.txt			| original.txt
+				 |				|
+Inode Number			 | 41978			| 42183 
+				 | (Matches original.txt	| (Completely unique Inode)
+				 | exactly)			|
+				 |				|
+File Permissions		 | 0644 (-rw-r--r--)		| 0777 (lrwxrwxrwx)
+				 |				|
+Allocated File Size		 | 52 Bytes			| 12 Bytes (Size of string path)
+				 |				|
+Drive Storage Blocks		 | 8 Blocks allocated		| 0 Blocks allocated
+				 |				|
+Active System Link Count	 | 2				| 1
+				 |				|
+Behavior If Target Deleted	 | Data remains intact;		| Shortcut breaks instantly ("Dangling Link").
+				 | file safely accessible.	|
+-----------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+3. Effect of deleting the original file
+Command Executed: rm original.txt
+		  ls -li
+		  cat hard_link
+		  cat soft_link
+
+Terminal Output:
+manish@MFD-LPT:~/SGA1/Question3$ rm original.txt
+manish@MFD-LPT:~/SGA1/Question3$ ls -li
+total 4
+41978 -rw-r--r-- 1 manish manish 52 Jun 29 05:47 hard_link
+42183 lrwxrwxrwx 1 manish manish 12 Jun 29 05:47 soft_link -> original.txt
+manish@MFD-LPT:~/SGA1/Question3$ cat hard_link
+File to test hard links and symbolic links in Linux
+manish@MFD-LPT:~/SGA1/Question3$ cat soft_link
+cat: soft_link: No such file or directory
+manish@MFD-LPT:~/SGA1/Question3$
+
+Observations:
+I used the rm command to delete the original.txt file. After deletion I used the ls command with the -li option to 
+long list the files along with their inode numbers. I observed that the soft_link file was listed in red colour 
+indicating that there was a problem with the symbolic link due to the deletion of the original file. The hard_link on 
+the other hand was listed without being highlighted in red colour. 
+I then used the cat command to display the contents of the hard_link and soft_link files. The hard_link file correctly 
+displayed the contents which were there in the deleted original.txt file. However, the cat sof_link command gave an 
+error "No such file or directory".
+
+------------------------------------------------------------------------
+
+3. Meta data collected using Linux utilities:
+Using the data gathered from the ls -li and stat utilities, the system metadata maps out as follows:
+File Sizes & Storage Block Allocation: original.txt and hard_link both report a file size of 52 Bytes and consume 8 
+storage blocks on the disk device. soft_link reports a file size of exactly 12 Bytes and consumes 0 storage blocks. 
+This is because its size corresponds strictly to the length of the string character path it stores (original.txt is 
+12 characters long).
+
+System Inode Mapping: original.txt and hard_link are structurally identical, sharing the exact same index inode 
+identifier: 41978. soft_link is registered as an independent file entity, possessing its own unique inode identifier: 
+42183. 
+
+Active Link Counter Tracking: The stat output for original.txt and hard_link shows an active link count of 2. This 
+signifies that two independent directory entries point directly to the exact same physical storage sector. The link 
+count for soft_link is 1, as it is an isolated shortcut containing a string reference. 
+
+Access Control Policies (Permissions): The actual file and its hard link maintain standard regular file access 
+permission bits of 0644 (-rw-r--r--), restricting write access to the file owner (manish). The symbolic link displays 
+symbolic link permissions of 0777 (lrwxrwxrwx). In Linux, symbolic link permissions are superficial pointers; the 
+actual access restriction is dictated entirely by the underlying target file permissions.  
+
+Temporal Timestamps: original.txt and hard_link share synchronized Access, Modify, and Change timestamps because any 
+operation hitting the underlying inode updates both entries simultaneously.
+
+------------------------------------------------------------------------
+
+4. Conclusions drawn from experiment:
+
+This experiment proves that data in a Linux file system is not tied strictly to a single filename, but to an Inode 
+data structure. A file is only truly deleted from storage when its Inode link count drops to zero. Developers can 
+use hard links to safeguard critical records against accidental removal, while symbolic links should be utilized as 
+simple relative shortcuts across the workspace.
+
+Based on the empirical evidence gathered using the ls and stat utilities, we can formalize the following conclusions 
+regarding the Linux file system:
+
+Data Preservation via Link Counts: The experiment conclusively proves that a file's content on a storage drive is not 
+tied to a single user-facing filename, but rather to an underlying Inode infrastructure. The system metrics revealed 
+that original.txt and hard_link shared the identical Inode (41978). When original.txt was unlinked (deleted) via the 
+rm command, the data remained fully intact and accessible via hard_link because the physical block's active link count 
+was still above zero. A file is only truly purged from a Linux system when its total reference link counter drops to 
+zero.
+
+The Superficiality of Symbolic Pointers: The symbolic link (soft_link) was revealed to be a purely nominal reference 
+shortcut, possessing its own independent Inode (42183) and a size of exactly 12 Bytes (the size of the target name 
+text string). Because it references a filename rather than an Inode, deleting the underlying target name breaks the 
+resolution path immediately. This results in a broken or "dangling" link that triggers a No such file or directory 
+error.
+
+Engineering Best Practices: For software support and system management, hard links should be utilized when data 
+redundancy and accidental deletion protection are required on the same file system partition. Conversely, symbolic 
+links should be treated as flexible paths/aliases that are perfect for linking across different hard disks or mounting 
+network directories, despite being vulnerable to target file removal.
+
+========================================================================
