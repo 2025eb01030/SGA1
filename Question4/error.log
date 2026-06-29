@@ -1,0 +1,7 @@
+error: unexpected argument '-z' found
+
+  tip: to pass '-z' as a value, use '-- -z'
+
+Usage: ls [OPTION]... [FILE]...
+
+For more information, try '--help'.
